@@ -1,0 +1,102 @@
+const categories = {
+
+names:{
+items:["حسن","سلمى","يحيى","عادل","منى"]
+},
+
+cars:{
+items:["تويوتا","نيسان","شيفروليه","كيا","هيونداي"],
+verb:"صاحب"
+},
+
+jobs:{
+items:["مبرمج","طبيب","مهندس","معلم","تاجر"],
+verb:"هو"
+},
+
+hobbies:{
+items:["الشطرنج","الرسم","القراءة","السباحة","الجري"],
+verb:"يهوى"
+}
+
+};
+
+
+function randomItem(arr){
+return arr[Math.floor(Math.random()*arr.length)];
+}
+
+
+function pickTwoDifferentCategories(){
+
+const keys = Object.keys(categories);
+
+let cat1 = randomItem(keys);
+let cat2;
+
+do{
+cat2 = randomItem(keys);
+}
+while(cat1 === cat2);
+
+return [cat1,cat2];
+}
+
+
+function buildClue(cat1,item1,cat2,item2){
+
+const verb = categories[cat2].verb || "هو";
+
+let negative = Math.random() > 0.5;
+
+if(negative){
+
+return `${item1} ليس ${verb} ${item2}`;
+
+}else{
+
+return `${item1} ${verb} ${item2}`;
+
+}
+
+}
+
+
+function generatePuzzle(){
+
+let size = parseInt(document.getElementById("size").value);
+
+let clues = [];
+
+for(let i=0;i<size+1;i++){
+
+let [cat1,cat2] = pickTwoDifferentCategories();
+
+let item1 = randomItem(categories[cat1].items);
+
+let item2 = randomItem(categories[cat2].items);
+
+let clue = buildClue(cat1,item1,cat2,item2);
+
+clues.push(clue);
+
+}
+
+displayClues(clues);
+
+}
+
+
+function displayClues(clues){
+
+let div = document.getElementById("clues");
+
+div.innerHTML = "";
+
+clues.forEach((c,i)=>{
+
+div.innerHTML += `<div>${i+1}) ${c}</div>`;
+
+});
+
+}
