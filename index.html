@@ -10,18 +10,33 @@
 
 <h1>مولد ألغاز البيروني</h1>
 
-<label>اختر حجم اللغز:</label>
+<div class="controls">
 
+<label>حجم اللغز</label>
 <select id="size">
-<option value="3">3×3</option>
-<option value="4">4×4</option>
-<option value="5">5×5</option>
+<option value="3">3 × 3</option>
+<option value="4">4 × 4</option>
+<option value="5">5 × 5</option>
+</select>
+
+<label>المستوى</label>
+<select id="difficulty">
+<option value="easy">سهل</option>
+<option value="hard">صعب (تجاور)</option>
 </select>
 
 <button onclick="generatePuzzle()">توليد لغز</button>
 
+</div>
+
+<h2>المجموعات المستخدمة</h2>
+<div id="groups"></div>
+
 <h2>التلميحات</h2>
 <div id="clues"></div>
+
+<h2>السؤال</h2>
+<div id="question"></div>
 
 <script src="script.js"></script>
 
